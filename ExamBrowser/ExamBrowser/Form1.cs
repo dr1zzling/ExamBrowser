@@ -1,13 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 using System.Drawing.Drawing2D;
+using System.Windows.Forms;
 
 namespace ExamBrowser
 {
@@ -17,17 +11,24 @@ namespace ExamBrowser
         {
             InitializeComponent();
             this.panel1.Paint += panel1_Paint; // aktifkan custom paint
+
+            // Set hint untuk username dan password
+            SetPlaceholder(TBLogin_usn, "Username");
+            SetPlaceholder(TBLogin_pw, "Password", isPassword: true);
+
+            // Set focus default ke panel agar textbox tidak auto aktif
+            this.Shown += Login_Shown;
         }
 
-        private void label2_Click(object sender, EventArgs e)
+        private void Login_Shown(object sender, EventArgs e)
         {
-
+            panel1.Focus(); // panel1 menjadi fokus awal
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
-            int borderRadius = 25;        // besar lengkungan
-            int borderThickness = 2;      // tebal garis
+            int borderRadius = 25;
+            int borderThickness = 2;
             Color borderColor = Color.Gray;
 
             e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
@@ -39,8 +40,8 @@ namespace ExamBrowser
             using (GraphicsPath path = GetRoundedPath(rect, borderRadius))
             using (Pen pen = new Pen(borderColor, borderThickness))
             {
-                panel1.Region = new Region(path);  // bikin sudut panel rounded
-                e.Graphics.DrawPath(pen, path);   // gambar border
+                panel1.Region = new Region(path);
+                e.Graphics.DrawPath(pen, path);
             }
         }
 
@@ -59,16 +60,36 @@ namespace ExamBrowser
             return path;
         }
 
-        
-
-        private void TBLogin_usn_TextChanged(object sender, EventArgs e)
+        // Fungsi untuk membuat placeholder/hint
+        private void SetPlaceholder(TextBox textBox, string placeholder, bool isPassword = false)
         {
+            // tampilkan hint hanya saat textbox kosong
+            if (string.IsNullOrWhiteSpace(textBox.Text))
+            {
+                textBox.Text = placeholder;
+                textBox.ForeColor = Color.Gray;
+                if (isPassword) textBox.UseSystemPasswordChar = false;
+            }
 
-        }
+            textBox.GotFocus += (s, e) =>
+            {
+                if (textBox.Text == placeholder)
+                {
+                    textBox.Text = "";
+                    textBox.ForeColor = Color.Black;
+                    if (isPassword) textBox.UseSystemPasswordChar = true;
+                }
+            };
 
-        private void TBLogin_pw_TextChanged(object sender, EventArgs e)
-        {
-
+            textBox.LostFocus += (s, e) =>
+            {
+                if (string.IsNullOrWhiteSpace(textBox.Text))
+                {
+                    textBox.Text = placeholder;
+                    textBox.ForeColor = Color.Gray;
+                    if (isPassword) textBox.UseSystemPasswordChar = false;
+                }
+            };
         }
 
         private void btnLogin_Click(object sender, EventArgs e)

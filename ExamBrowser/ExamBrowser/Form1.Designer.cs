@@ -30,14 +30,15 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Login));
             this.panel1 = new System.Windows.Forms.Panel();
+            this.CB_show = new System.Windows.Forms.CheckBox();
+            this.btnKeluar = new MaterialSkin.Controls.MaterialButton();
+            this.btnLogin = new MaterialSkin.Controls.MaterialButton();
             this.panel4 = new System.Windows.Forms.Panel();
             this.panel3 = new System.Windows.Forms.Panel();
             this.label2 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.TBLogin_pw = new System.Windows.Forms.TextBox();
             this.TBLogin_usn = new System.Windows.Forms.TextBox();
-            this.btnLogin = new MaterialSkin.Controls.MaterialButton();
-            this.btnKeluar = new MaterialSkin.Controls.MaterialButton();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -45,6 +46,7 @@
             // 
             this.panel1.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.panel1.BackColor = System.Drawing.Color.White;
+            this.panel1.Controls.Add(this.CB_show);
             this.panel1.Controls.Add(this.btnKeluar);
             this.panel1.Controls.Add(this.btnLogin);
             this.panel1.Controls.Add(this.panel4);
@@ -57,7 +59,61 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(544, 791);
             this.panel1.TabIndex = 3;
-            this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
+            // 
+            // CB_show
+            // 
+            this.CB_show.AutoSize = true;
+            this.CB_show.Location = new System.Drawing.Point(395, 476);
+            this.CB_show.Name = "CB_show";
+            this.CB_show.Size = new System.Drawing.Size(22, 21);
+            this.CB_show.TabIndex = 14;
+            this.CB_show.UseVisualStyleBackColor = true;
+            // 
+            // btnKeluar
+            // 
+            this.btnKeluar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnKeluar.BackColor = System.Drawing.Color.White;
+            this.btnKeluar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnKeluar.Depth = 0;
+            this.btnKeluar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnKeluar.ForeColor = System.Drawing.Color.Transparent;
+            this.btnKeluar.HighEmphasis = true;
+            this.btnKeluar.Icon = null;
+            this.btnKeluar.Location = new System.Drawing.Point(68, 593);
+            this.btnKeluar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnKeluar.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnKeluar.Name = "btnKeluar";
+            this.btnKeluar.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnKeluar.Size = new System.Drawing.Size(76, 36);
+            this.btnKeluar.TabIndex = 13;
+            this.btnKeluar.Text = "keluar";
+            this.btnKeluar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnKeluar.UseAccentColor = false;
+            this.btnKeluar.UseVisualStyleBackColor = false;
+            this.btnKeluar.Click += new System.EventHandler(this.btnKeluar_Click);
+            // 
+            // btnLogin
+            // 
+            this.btnLogin.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnLogin.BackColor = System.Drawing.Color.White;
+            this.btnLogin.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnLogin.Depth = 0;
+            this.btnLogin.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLogin.ForeColor = System.Drawing.Color.Transparent;
+            this.btnLogin.HighEmphasis = true;
+            this.btnLogin.Icon = null;
+            this.btnLogin.Location = new System.Drawing.Point(343, 593);
+            this.btnLogin.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnLogin.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnLogin.Name = "btnLogin";
+            this.btnLogin.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnLogin.Size = new System.Drawing.Size(64, 36);
+            this.btnLogin.TabIndex = 12;
+            this.btnLogin.Text = "login";
+            this.btnLogin.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnLogin.UseAccentColor = false;
+            this.btnLogin.UseVisualStyleBackColor = false;
+            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
             // 
             // panel4
             // 
@@ -103,10 +159,8 @@
             this.TBLogin_pw.Location = new System.Drawing.Point(152, 468);
             this.TBLogin_pw.Multiline = true;
             this.TBLogin_pw.Name = "TBLogin_pw";
-            this.TBLogin_pw.PasswordChar = '*';
             this.TBLogin_pw.Size = new System.Drawing.Size(278, 38);
             this.TBLogin_pw.TabIndex = 5;
-            this.TBLogin_pw.TextChanged += new System.EventHandler(this.TBLogin_pw_TextChanged);
             // 
             // TBLogin_usn
             // 
@@ -118,51 +172,6 @@
             this.TBLogin_usn.Name = "TBLogin_usn";
             this.TBLogin_usn.Size = new System.Drawing.Size(278, 37);
             this.TBLogin_usn.TabIndex = 3;
-            this.TBLogin_usn.TextChanged += new System.EventHandler(this.TBLogin_usn_TextChanged);
-            // 
-            // btnLogin
-            // 
-            this.btnLogin.BackColor = System.Drawing.Color.White;
-            this.btnLogin.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
-            this.btnLogin.Depth = 0;
-            this.btnLogin.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLogin.ForeColor = System.Drawing.Color.Transparent;
-            this.btnLogin.HighEmphasis = true;
-            this.btnLogin.Icon = null;
-            this.btnLogin.Location = new System.Drawing.Point(343, 593);
-            this.btnLogin.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
-            this.btnLogin.MouseState = MaterialSkin.MouseState.HOVER;
-            this.btnLogin.Name = "btnLogin";
-            this.btnLogin.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnLogin.Size = new System.Drawing.Size(111, 48);
-            this.btnLogin.TabIndex = 12;
-            this.btnLogin.Text = "login";
-            this.btnLogin.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
-            this.btnLogin.UseAccentColor = false;
-            this.btnLogin.UseVisualStyleBackColor = false;
-            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
-            // 
-            // btnKeluar
-            // 
-            this.btnKeluar.BackColor = System.Drawing.Color.White;
-            this.btnKeluar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
-            this.btnKeluar.Depth = 0;
-            this.btnKeluar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnKeluar.ForeColor = System.Drawing.Color.Transparent;
-            this.btnKeluar.HighEmphasis = true;
-            this.btnKeluar.Icon = null;
-            this.btnKeluar.Location = new System.Drawing.Point(68, 593);
-            this.btnKeluar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
-            this.btnKeluar.MouseState = MaterialSkin.MouseState.HOVER;
-            this.btnKeluar.Name = "btnKeluar";
-            this.btnKeluar.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnKeluar.Size = new System.Drawing.Size(111, 48);
-            this.btnKeluar.TabIndex = 13;
-            this.btnKeluar.Text = "keluar";
-            this.btnKeluar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
-            this.btnKeluar.UseAccentColor = false;
-            this.btnKeluar.UseVisualStyleBackColor = false;
-            this.btnKeluar.Click += new System.EventHandler(this.btnKeluar_Click);
             // 
             // Login
             // 
@@ -191,6 +200,7 @@
         private System.Windows.Forms.Panel panel4;
         private MaterialSkin.Controls.MaterialButton btnLogin;
         private MaterialSkin.Controls.MaterialButton btnKeluar;
+        private System.Windows.Forms.CheckBox CB_show;
     }
 }
 
